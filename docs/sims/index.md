@@ -1,10 +1,12 @@
 ---
 title: List of MicroSims for Hydroponics
 description: A list of all the MicroSims used in the Hydroponics course
-image: /sims/index-screen-image.png
-og:image: /sims/index-screen-image.png
+image: sims/index-screen-image.png
+og:image: sims/index-screen-image.png
+social:
+  cards: false
 hide:
-    toc
+  - toc
 ---
 
 # List of MicroSims for Hydroponics

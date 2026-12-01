@@ -121,10 +121,15 @@ nav:
       - Taxonomy Distribution Report: learning-graph/taxonomy-distribution.md
       - Mascot Style Guide: learning-graph/mascot-test.md
       - Quiz Generation Report: learning-graph/quiz-generation-report.md
+      - Book Metrics: learning-graph/book-metrics.md
+      - Chapter Metrics: learning-graph/chapter-metrics.md
       # - Concept Enumeration: learning-graph/concept-list.md
       # - Concept Taxonomy: learning-graph/concept-taxonomy.md
       # - Graph Quality Analysis: learning-graph/quality-metrics.md
       # - Taxonomy Distribution: learning-graph/taxonomy-distribution.md
+
+  - Appendices:
+      - Digital Soil and Water Sensors: appendices/sensor-information.md
 
   - MicroSims:
     - List of MicroSims: sims/index.md
@@ -169,6 +174,8 @@ nav:
 # Theme configuration
 theme:
   name: material
+  variant: classic
+  custom_dir: overrides
   # Once a logo is generated, point this at docs/img/logo.png or a mascot pose:
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
@@ -239,29 +246,30 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
-# Exclude prompt scratch files and TODOs from build/search/sitemap
+# Exclude prompt scratch files, TODOs, and other admin-only artifacts from
+# build/search/sitemap. These are substring-match globs (not prefix-anchored
+# or literal filenames) so that variants like `cover-image-prompt.md` are
+# still caught.
 exclude_docs: |
-  **/image-prompt*.md
-  **/image-prompts*.md
-  **/cover-prompt.md
+  **/*image-prompt*.md
+  **/*image-prompts*.md
+  **/*cover-prompt*.md
   **/TODO.md
+  prompts/*.md
+  learning-graph/logs/*.md
 
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
+# No `watch:` block: both MkDocs and Zensical watch `docs/` and the config
+# file natively, with or without an explicit entry for them.
 
-# Hooks — runs local Python before/after page processing.
-# `plugins/social_override.py` injects og:title, og:description, og:image,
-# og:type, og:url, and twitter:* meta tags on every page using each page's
-# frontmatter `title:` / `description:` / `image:` (falling back to the site-
-# wide values and `img/cover.png`). This is the Cairo-free path to social-
-# media previews — works without `pip install "mkdocs-material[imaging]"`.
-# If the `social` plugin below is ever enabled, the same hook also rewrites
-# its auto-generated `/assets/images/social/...` URLs to point at the
-# declared cover image. Verify the result with `bk-check-social-cover`.
+# Hooks — runs local Python before/after page processing. MkDocs-only:
+# Zensical does not execute `hooks:` entries at all. `social_override.py`
+# used to inject og:/twitter:* meta tags here; that logic now lives in
+# `overrides/main.html` (a theme override, which works on both builders).
+# The only hook kept is a MkDocs-only guard that warns when this book,
+# which is built and deployed with Zensical, is previewed with
+# `mkdocs serve` instead of `zensical serve`.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 # Extra
 extra:

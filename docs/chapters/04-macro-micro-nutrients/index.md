@@ -1,5 +1,5 @@
 ---
-title: Essential Nutrients: Macro and Micro
+title: 'Essential Nutrients: Macro and Micro'
 description: All 17 essential plant nutrients, roles of each macronutrient and micronutrient, deficiency and toxicity, and the pH-availability relationship via Mulder's Chart.
 generated_by: claude skill chapter-content-generator
 date: 2026-05-28 23:01:11
